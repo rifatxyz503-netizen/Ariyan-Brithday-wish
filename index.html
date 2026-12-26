@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Ariyan 🎀 | Kawaii Birthday Scrapbook</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gingham-a: #ffe6f0;
+      --bg-gingham-b: #fff5f9;
+      --card-cream: #fffdf9;
+      --border-pink: #ffb8d4;
+      --berry-dark: #5e2740;
+      --accent-rose: #e85d92;
+      --accent-soft: #ff9ec4;
+    }
+
+    body {
+      font-family: 'Quicksand', 'Hind Siliguri', sans-serif;
+      background-color: var(--bg-gingham-b);
+      /* Kawaii Pastel Pink Gingham Pattern */
+      background-image:
+        linear-gradient(90deg, rgba(255, 184, 212, 0.28) 50%, transparent 50%),
+        linear-gradient(rgba(255, 184, 212, 0.28) 50%, transparent 50%);
+      background-size: 36px 36px;
+      color: var(--berry-dark);
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-kawaii {
+      font-family: 'Fredoka', 'Hind Siliguri', sans-serif;
+    }
+
+    .font-script {
+      font-family: 'Dancing Script', 'Hind Siliguri', cursive;
+    }
+
+    .font-bangla {
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+
+    /* Kawaii Scalloped Card & Scrapbook Borders */
+    .kawaii-card {
+      background-color: var(--card-cream);
+      border: 4px solid var(--border-pink);
+      box-shadow:
+        0 10px 0 rgba(255, 184, 212, 0.55),
+        0 18px 36px rgba(232, 93, 146, 0.18);
+    }
+
+    .gingham-ribbon {
+      background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.45) 50%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.45) 50%, transparent 50%);
+      background-size: 14px 14px;
+    }
+
+    /* Cute Animations */
+    @keyframes mascotBounce {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+    .animate-mascot {
+      animation: mascotBounce 2.6s ease-in-out infinite;
+    }
+
+    @keyframes floatPetal {
+      0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(108vh) rotate(360deg) translateX(25px); opacity: 0; }
+    }
+    .floating-petal {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatPetal linear infinite;
+    }
+
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-3deg); }
+      50% { transform: scale(1.18) rotate(4deg); }
+    }
+    .candle-flame {
+      animation: flicker 0.6s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes shakePin {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: shakePin 0.36s ease-in-out;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spin {
+      animation: spinDisc 5s linear infinite;
+    }
+
+    @keyframes equalizerBar {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+    .eq-active .eq-bar {
+      animation: equalizerBar 0.55s ease-in-out infinite;
+    }
+
+    @keyframes capsulePop {
+      0% { transform: scale(0.5) rotate(-15deg); opacity: 0; }
+      70% { transform: scale(1.08) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .capsule-reveal {
+      animation: capsulePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Kawaii Keypad Buttons */
+    .kawaii-key {
+      background: linear-gradient(180deg, #ffffff 0%, #ffe6f0 100%);
+      border: 2.5px solid #ffb8d4;
+      box-shadow: 0 4px 0 #ffb8d4;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .kawaii-key:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #ffb8d4;
+    }
+
+    /* Lined Stationery */
+    .kawaii-lined {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 31px,
+        rgba(232, 93, 146, 0.22) 32px
+      );
+      line-height: 32px;
+    }
+
+    /* Screen Transitions */
+    .screen-panel {
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .screen-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.95) translateY(14px);
+      position: absolute;
+      inset: 0;
+    }
+    .screen-active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateY(0);
+      position: relative;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-3 sm:p-5 relative">
+
+  <!-- Ambient Floating Cherry Blossoms & Sparkles -->
+  <div id="ambient-petals" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  <!-- Confetti Burst Container -->
+  <div id="confetti-layer" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+  <!-- Floating Top Pill Bar (Appears once unlocked) -->
+  <header id="top-floating-bar" class="hidden fixed top-3 inset-x-0 z-40 justify-center px-3 pointer-events-none">
+    <div class="pointer-events-auto bg-white/95 border-2 border-[#ffb8d4] shadow-md rounded-full px-3 py-1.5 flex items-center gap-2">
+      <span class="text-xs font-kawaii font-bold text-[#e85d92] pl-1.5">🎀 <span class="recipient-name">Ariyan</span>'s Scrapbook</span>
+      <div class="h-4 w-[1.5px] bg-pink-200"></div>
+      <button type="button" onclick="openCustomizeModal()"
+        class="bg-pink-100 hover:bg-pink-200 text-[#5e2740] text-xs font-bold px-3 py-1 rounded-full transition active:scale-95 cursor-pointer">
+        ⚙️ Customize
+      </button>
+      <button type="button" onclick="openModal('modal-share')"
+        class="bg-[#e85d92] hover:bg-pink-600 text-white text-xs font-bold px-3 py-1 rounded-full transition active:scale-95 cursor-pointer">
+        📲 Share / QR
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Native-App Style Container -->
+  <main class="w-full max-w-[430px] sm:max-w-[500px] relative z-10 my-auto">
+
+    <!-- =========================================================
+         1. KAWAII LOCK SCREEN (NO PHOTO / PORTRAIT)
+         ========================================================= -->
+    <section id="screen-lock" class="screen-panel screen-active">
+      <div class="kawaii-card rounded-[2.4rem] overflow-hidden relative">
+        <!-- Gingham Top Header Strip with Bouncing Bunny & Bow Mascot -->
+        <div class="gingham-ribbon bg-[#ffd6e7] pt-6 pb-8 px-5 text-center border-b-4 border-dashed border-[#ffb8d4] relative">
+          <div class="animate-mascot inline-block">
+            <svg viewBox="0 0 120 74" class="w-24 h-14 mx-auto drop-shadow-xs">
+              <!-- Bunny Ears -->
+              <ellipse cx="42" cy="24" rx="9" ry="22" transform="rotate(-12 42 24)" fill="#fff" stroke="#e85d92" stroke-width="2.5"/>
+              <ellipse cx="42" cy="24" rx="4.5" ry="14" transform="rotate(-12 42 24)" fill="#ffb8d4"/>
+              <ellipse cx="78" cy="24" rx="9" ry="22" transform="rotate(12 78 24)" fill="#fff" stroke="#e85d92" stroke-width="2.5"/>
+              <ellipse cx="78" cy="24" rx="4.5" ry="14" transform="rotate(12 78 24)" fill="#ffb8d4"/>
+              <!-- Bow on Right Ear -->
+              <path d="M78 14 L90 8 L88 20 Z" fill="#e85d92"/>
+              <path d="M78 14 L68 9 L70 21 Z" fill="#e85d92"/>
+              <circle cx="78" cy="14" r="3.5" fill="#fff"/>
+              <!-- Head -->
+              <ellipse cx="60" cy="48" rx="30" ry="22" fill="#fff" stroke="#e85d92" stroke-width="2.5"/>
+              <!-- Eyes, Cheeks & Smile -->
+              <circle cx="49" cy="46" r="3" fill="#5e2740"/>
+              <circle cx="71" cy="46" r="3" fill="#5e2740"/>
+              <ellipse cx="42" cy="52" rx="4.5" ry="2.8" fill="#ff9ec4" opacity="0.85"/>
+              <ellipse cx="78" cy="52" rx="4.5" ry="2.8" fill="#ff9ec4" opacity="0.85"/>
+              <path d="M56 52 Q60 56 64 52" fill="none" stroke="#e85d92" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="inline-block bg-white/95 text-[#e85d92] text-[11px] font-kawaii font-bold px-3 py-0.5 rounded-full border border-[#ffb8d4] shadow-2xs mt-1">
+            ✨ Secret Birthday Vault • 01/01/2027 ✨
+          </span>
+        </div>
+
+        <div class="px-6 py-6 text-center">
+          <!-- Cute Ribbon Emblem (No Photo) -->
+          <div class="w-16 h-16 mx-auto mb-3 rounded-3xl bg-[#fff2f7] border-3 border-[#ffb8d4] shadow-sm flex items-center justify-center text-3xl">
+            🎀
+          </div>
+
+          <h1 class="font-kawaii text-2xl sm:text-3xl font-bold text-[#e85d92]">
+            For <span class="recipient-name">Ariyan</span> 🎀
+          </h1>
+          <p class="font-bangla text-xs sm:text-sm font-semibold text-[#5e2740]/85 mt-1 mb-4">
+            জন্মদিনের গোপন কোড লিখে সারপ্রাইজ খোলো ✨
+          </p>
+
+          <!-- 4 Kawaii Heart PIN Indicators -->
+          <div class="flex items-center justify-center gap-3.5 mb-5">
+            <span id="pin-heart-0" class="text-2xl text-pink-200 transition-all duration-200">♡</span>
+            <span id="pin-heart-1" class="text-2xl text-pink-200 transition-all duration-200">♡</span>
+            <span id="pin-heart-2" class="text-2xl text-pink-200 transition-all duration-200">♡</span>
+            <span id="pin-heart-3" class="text-2xl text-pink-200 transition-all duration-200">♡</span>
+          </div>
+
+          <!-- Pastel Kawaii Keypad -->
+          <div id="keypad-grid" class="grid grid-cols-3 gap-3 max-w-[238px] mx-auto place-items-center">
+            <button type="button" onclick="enterDigit('1')" class="kawaii-key w-16 h-14 rounded-2xl font-kawaii font-bold text-xl text-[#5e2740] cursor-pointer">1</button>
+            <button type="button" onclick="enterDigit('2')" class="kawaii-key w-16 h-14 rounded-2xl font-kawaii font-bold text-xl text-[#5e2740] cursor-pointer">2</button>
+            <button type="button" onclick="enterDigit('3')" class="kawaii-key w-16 h-14 rounded-2xl font-kawaii font-bold text-xl text-[#5e2740] cursor-pointer">3</button>
+
+            <button type="button" onclick="enterDigit('4')" class="kawaii-key w-16 h-14 rounded-2xl font-kawaii font-bold text-xl text-[#5e2740] cursor-pointer">4</button>
+            <button type="button" onclick="enterDigit('5')" class="kawaii-key w-16 h-14 rounded-2xl font-kawaii font-bold text-xl text-[#5e2740] cursor-pointer">5</button>
+            <button type="button" onclick="enterDigit('6')" class="kawaii-key w-16 h-14 rounded-2xl font-kawaii font-bold text-xl text-[#5e2740] cursor-pointer">6</button>
+
+            <button type="button" onclick="enterDigit('7')" class="kawaii-key w-16 h-14 rounded-2xl font-kawaii font-bold text-xl text-[#5e2740] cursor-pointer">7</button>
+            <button type="button" onclick="enterDigit('8')" class="kawaii-key w-16 h-14 rounded-2xl font-kawaii font-bold text-xl text-[#5e2740] cursor-pointer">8</button>
+            <button type="button" onclick="enterDigit('9')" class="kawaii-key w-16 h-14 rounded-2xl font-kawaii font-bold text-xl text-[#5e2740] cursor-pointer">9</button>
+
+            <div class="w-16 h-14 flex items-center justify-center text-xl">🐾</div>
+            <button type="button" onclick="enterDigit('0')" class="kawaii-key w-16 h-14 rounded-2xl font-kawaii font-bold text-xl text-[#5e2740] cursor-pointer">0</button>
+            <button type="button" onclick="deleteDigit()" aria-label="Backspace"
+              class="w-16 h-14 rounded-2xl bg-[#e85d92] text-white font-kawaii font-bold text-lg shadow-[0_4px_0_#be3b6e] active:translate-y-1 transition cursor-pointer">
+              ⌫
+            </button>
+          </div>
+
+          <p class="mt-4 text-xs font-bold text-[#e85d92]">
+            Hint: <span id="lock-hint-code">0101</span> 💌
+          </p>
+          <p id="lock-error-msg" class="text-xs font-bold text-rose-600 h-4 mt-1"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. MAIN KAWAII SCRAPBOOK DASHBOARD
+         ========================================================= -->
+    <section id="screen-hub" class="screen-panel screen-hidden">
+      <div class="kawaii-card rounded-[2.4rem] overflow-hidden mt-11 sm:mt-10">
+
+        <!-- Scrapbook Banner Header -->
+        <div class="gingham-ribbon bg-[#ffd6e7] px-5 pt-5 pb-4 border-b-4 border-dashed border-[#ffb8d4] text-center relative">
+          <span class="inline-block bg-white text-[#e85d92] text-[11px] font-bangla font-bold px-3 py-0.5 rounded-full border border-[#ffb8d4]">
+            🌸 শুভ জন্মদিন আরিয়ান • ০১/০১/২০২৭ 🌸
+          </span>
+          <h2 class="font-kawaii text-xl sm:text-2xl font-bold text-[#5e2740] leading-tight mt-1.5">
+            Happy Birthday, <span class="recipient-name text-[#e85d92]">Ariyan</span>! 🎂
+          </h2>
+        </div>
+
+        <div class="p-5 sm:p-6">
+          <!-- Live Countdown to 01/01/2027 -->
+          <div id="countdown-banner" class="grid grid-cols-4 gap-2 mb-4">
+            <div class="bg-[#fff2f7] border-2 border-[#ffb8d4] rounded-2xl py-2 text-center">
+              <span id="cd-days" class="font-kawaii font-bold text-lg text-[#e85d92] block leading-none">00</span>
+              <small class="font-bangla text-[10px] font-bold text-[#5e2740]">দিন</small>
+            </div>
+            <div class="bg-[#fff2f7] border-2 border-[#ffb8d4] rounded-2xl py-2 text-center">
+              <span id="cd-hours" class="font-kawaii font-bold text-lg text-[#e85d92] block leading-none">00</span>
+              <small class="font-bangla text-[10px] font-bold text-[#5e2740]">ঘণ্টা</small>
+            </div>
+            <div class="bg-[#fff2f7] border-2 border-[#ffb8d4] rounded-2xl py-2 text-center">
+              <span id="cd-mins" class="font-kawaii font-bold text-lg text-[#e85d92] block leading-none">00</span>
+              <small class="font-bangla text-[10px] font-bold text-[#5e2740]">মিনিট</small>
+            </div>
+            <div class="bg-[#fff2f7] border-2 border-[#ffb8d4] rounded-2xl py-2 text-center">
+              <span id="cd-secs" class="font-kawaii font-bold text-lg text-[#e85d92] block leading-none">00</span>
+              <small class="font-bangla text-[10px] font-bold text-[#5e2740]">সেকেন্ড</small>
+            </div>
+          </div>
+
+          <!-- Interactive Strawberry Birthday Cake Section -->
+          <div class="bg-[#fff2f7] rounded-3xl border-2 border-[#ffb8d4] p-4 mb-5 text-center relative overflow-hidden">
+            <span class="absolute top-2 left-3 text-base opacity-75">🍓</span>
+            <span class="absolute top-2 right-3 text-base opacity-75">✨</span>
+
+            <div onclick="blowCandles()" class="cursor-pointer group inline-flex flex-col items-center">
+              <!-- Kawaii Layered Strawberry Cake SVG -->
+              <svg viewBox="0 0 200 135" class="w-44 h-30 sm:w-48 sm:h-32 transition-transform group-hover:scale-105">
+                <ellipse cx="100" cy="123" rx="78" ry="9" fill="#ffd6e7" stroke="#e85d92" stroke-width="2"/>
+                <rect x="34" y="80" width="132" height="39" rx="12" fill="#ff9ec4" stroke="#e85d92" stroke-width="2.5"/>
+                <path d="M34 89 Q48 100 62 89 Q76 100 90 89 Q104 100 118 89 Q132 100 146 89 Q156 96 166 89 L166 80 L34 80 Z" fill="#fffdf9"/>
+                <rect x="52" y="47" width="96" height="35" rx="10" fill="#ffe6f0" stroke="#e85d92" stroke-width="2.5"/>
+                <path d="M52 55 Q64 65 76 55 Q88 65 100 55 Q112 65 124 55 Q136 65 148 55 L148 47 L52 47 Z" fill="#fffdf9"/>
+                <circle cx="88" cy="103" r="2.5" fill="#5e2740"/>
+                <circle cx="112" cy="103" r="2.5" fill="#5e2740"/>
+                <path d="M96 105 Q100 109 104 105" fill="none" stroke="#5e2740" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="81" cy="106" rx="3.5" ry="2" fill="#e85d92" opacity="0.5"/>
+                <ellipse cx="119" cy="106" rx="3.5" ry="2" fill="#e85d92" opacity="0.5"/>
+                <rect x="70" y="25" width="6" height="22" rx="2.5" fill="#7dd3fc"/>
+                <rect x="97" y="21" width="6" height="26" rx="2.5" fill="#f472b6"/>
+                <rect x="124" y="25" width="6" height="22" rx="2.5" fill="#c084fc"/>
+                <g id="cake-flames">
+                  <path class="candle-flame" d="M73 11 C68 18, 69 24, 73 24 C77 24, 78 18, 73 11 Z" fill="#fbbf24"/>
+                  <path class="candle-flame" d="M100 7 C95 14, 96 20, 100 20 C104 20, 105 14, 100 7 Z" fill="#f59e0b"/>
+                  <path class="candle-flame" d="M127 11 C122 18, 123 24, 127 24 C131 24, 132 18, 127 11 Z" fill="#fbbf24"/>
+                </g>
+              </svg>
+
+              <p id="cake-prompt" class="text-xs font-kawaii font-bold text-[#e85d92] bg-white px-3.5 py-1 rounded-full border border-[#ffb8d4] shadow-2xs">
+                Tap the candles to make a wish &amp; blow! 🕯️✨
+              </p>
+            </div>
+
+            <div id="cake-celebration-box" class="hidden mt-3 bg-white rounded-2xl border-2 border-[#ffb8d4] p-3 capsule-reveal">
+              <p class="font-bangla text-sm font-bold text-[#5e2740]">
+                🎉 শুভ জন্মদিন আরিয়ান! তোমার মনের সব সুন্দর স্বপ্ন পূরণ হোক 💖
+              </p>
+              <p class="text-[11px] font-semibold text-[#e85d92] mt-0.5">
+                Wish granted! May 2027 bring endless joy &amp; success ✨
+              </p>
+            </div>
+          </div>
+
+          <!-- 4 Cute Interactive Scrapbook Gift Boxes -->
+          <div class="flex items-center justify-between mb-3 px-1">
+            <h3 class="font-kawaii font-bold text-sm text-[#5e2740]">
+              🎁 Unwrap Your 4 Surprises
+            </h3>
+            <span class="text-[11px] font-semibold text-[#e85d92]">Tap each box!</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Gift 1: Wish Garden / Flower Notes -->
+            <button type="button" onclick="openModal('modal-tulip')"
+              class="kawaii-key rounded-2xl p-3.5 text-left flex items-center gap-3 group cursor-pointer">
+              <div class="w-12 h-12 rounded-2xl bg-pink-100 border-2 border-[#ffb8d4] flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">
+                🌷
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#e85d92] block">Gift 01</span>
+                <span class="font-kawaii font-bold text-sm text-[#5e2740] block leading-tight">Wish Garden</span>
+                <span class="text-[10px] text-[#5e2740]/70">Tap flowers 🌸</span>
+              </div>
+            </button>
+
+            <!-- Gift 2: Kawaii Vinyl & Love Radio -->
+            <button type="button" onclick="openModal('modal-vinyl')"
+              class="kawaii-key rounded-2xl p-3.5 text-left flex items-center gap-3 group cursor-pointer">
+              <div class="w-12 h-12 rounded-2xl bg-pink-100 border-2 border-[#ffb8d4] flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">
+                💿
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#e85d92] block">Gift 02</span>
+                <span class="font-kawaii font-bold text-sm text-[#5e2740] block leading-tight">Love Radio</span>
+                <span class="text-[10px] text-[#5e2740]/70">Birthday melody 🎶</span>
+              </div>
+            </button>
+
+            <!-- Gift 3: Wax-Sealed Letter -->
+            <button type="button" onclick="openModal('modal-letter')"
+              class="kawaii-key rounded-2xl p-3.5 text-left flex items-center gap-3 group cursor-pointer">
+              <div class="w-12 h-12 rounded-2xl bg-pink-100 border-2 border-[#ffb8d4] flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">
+                💌
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#e85d92] block">Gift 03</span>
+                <span class="font-kawaii font-bold text-sm text-[#5e2740] block leading-tight">Secret Letter</span>
+                <span class="text-[10px] text-[#5e2740]/70">Break wax seal 💖</span>
+              </div>
+            </button>
+
+            <!-- Gift 4: Lucky Birthday Wish Jar / Gachapon -->
+            <button type="button" onclick="openModal('modal-gachapon')"
+              class="kawaii-key rounded-2xl p-3.5 text-left flex items-center gap-3 group cursor-pointer">
+              <div class="w-12 h-12 rounded-2xl bg-pink-100 border-2 border-[#ffb8d4] flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">
+                🧸
+              </div>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#e85d92] block">Gift 04</span>
+                <span class="font-kawaii font-bold text-sm text-[#5e2740] block leading-tight">Wish Gachapon</span>
+                <span class="text-[10px] text-[#5e2740]/70">Pull cute coupons ✨</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Footer Lock Action -->
+          <div class="mt-5 pt-3 border-t border-dashed border-[#ffb8d4] flex items-center justify-between text-xs">
+            <span class="text-[#5e2740]/70 font-semibold">Made with 💖 for <span class="recipient-name">Ariyan</span></span>
+            <button type="button" onclick="lockApp()" class="font-bold text-[#e85d92] hover:underline cursor-pointer">
+              🔒 Lock Vault
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       GIFT 1 MODAL: INTERACTIVE WISH GARDEN (NO PHOTO)
+       ========================================================= -->
+  <div id="modal-tulip" onclick="closeModal('modal-tulip')" class="fixed inset-0 bg-[#5e2740]/45 z-50 hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="kawaii-card rounded-[2.2rem] max-w-sm w-full p-5 sm:p-6 text-center relative max-h-[92vh] overflow-y-auto">
+      <button type="button" onclick="closeModal('modal-tulip')" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-pink-100 text-[#e85d92] font-bold text-sm hover:bg-pink-200 cursor-pointer">✕</button>
+
+      <span class="inline-block bg-pink-100 text-[#e85d92] text-[11px] font-kawaii font-bold px-3 py-0.5 rounded-full mb-3">
+        🌷 Kawaii Wish Garden
+      </span>
+
+      <!-- Scrapbook Crest Card (No Photo) -->
+      <div class="relative max-w-[240px] mx-auto bg-white p-4 rounded-2xl border-2 border-[#ffb8d4] shadow-md -rotate-1 mb-4">
+        <div class="w-20 h-4 gingham-ribbon bg-[#ff9ec4]/70 rounded-xs mx-auto -mt-6 mb-2 border border-pink-300"></div>
+        <div class="flex items-center justify-center gap-2 text-3xl py-1">
+          <span>🌸</span><span>🎀</span><span>✨</span>
+        </div>
+        <p class="font-script text-2xl text-[#e85d92] mt-1">
+          For <span class="recipient-name">Ariyan</span> 🌸
+        </p>
+        <p class="font-bangla text-xs font-semibold text-[#5e2740]/80 mt-0.5">
+          ০১ জানুয়ারি ২০২৭ • শুভকামনার বাগান
+        </p>
+      </div>
+
+      <p class="text-xs font-bold text-[#5e2740] mb-2">
+        Tap each blooming flower for a wish 🌷👇
+      </p>
+
+      <div class="grid grid-cols-4 gap-2 mb-3">
+        <button type="button" onclick="bloomTulip(0)" class="kawaii-key py-2 rounded-2xl flex flex-col items-center cursor-pointer">
+          <span id="tulip-icon-0" class="text-2xl transition-transform">🌷</span>
+          <span class="text-[10px] font-bold text-[#e85d92]">#1</span>
+        </button>
+        <button type="button" onclick="bloomTulip(1)" class="kawaii-key py-2 rounded-2xl flex flex-col items-center cursor-pointer">
+          <span id="tulip-icon-1" class="text-2xl transition-transform">🌷</span>
+          <span class="text-[10px] font-bold text-[#e85d92]">#2</span>
+        </button>
+        <button type="button" onclick="bloomTulip(2)" class="kawaii-key py-2 rounded-2xl flex flex-col items-center cursor-pointer">
+          <span id="tulip-icon-2" class="text-2xl transition-transform">🌷</span>
+          <span class="text-[10px] font-bold text-[#e85d92]">#3</span>
+        </button>
+        <button type="button" onclick="bloomTulip(3)" class="kawaii-key py-2 rounded-2xl flex flex-col items-center cursor-pointer">
+          <span id="tulip-icon-3" class="text-2xl transition-transform">🌷</span>
+          <span class="text-[10px] font-bold text-[#e85d92]">#4</span>
+        </button>
+      </div>
+
+      <div id="tulip-note-card" class="bg-[#fff2f7] rounded-2xl border-2 border-[#ffb8d4] p-3.5 min-h-[76px] flex flex-col justify-center">
+        <p class="font-bangla text-xs sm:text-sm font-bold text-[#5e2740]">
+          "নতুন বছর ২০২৭ আরিয়ানকে দিক অসীম সাফল্য ও আনন্দ! 💖"
+        </p>
+        <p class="text-[11px] font-semibold text-[#e85d92] mt-0.5">
+          Tap any flower above to bloom more wishes ✨
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GIFT 2 MODAL: KAWAII VINYL & LOVE RADIO (NO PHOTO)
+       ========================================================= -->
+  <div id="modal-vinyl" onclick="closeModal('modal-vinyl')" class="fixed inset-0 bg-[#5e2740]/45 z-50 hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="kawaii-card rounded-[2.2rem] max-w-sm w-full p-5 sm:p-6 text-center relative">
+      <button type="button" onclick="closeModal('modal-vinyl')" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-pink-100 text-[#e85d92] font-bold text-sm hover:bg-pink-200 cursor-pointer">✕</button>
+
+      <span class="inline-block bg-pink-100 text-[#e85d92] text-[11px] font-kawaii font-bold px-3 py-0.5 rounded-full mb-2">
+        💿 Kawaii Love Radio
+      </span>
+      <h3 class="font-kawaii text-xl font-bold text-[#5e2740] mb-3">
+        Birthday Melody for <span class="recipient-name text-[#e85d92]">Ariyan</span>
+      </h3>
+
+      <!-- Pastel Pink Turntable -->
+      <div class="relative w-52 h-52 mx-auto bg-[#fff2f7] rounded-3xl border-3 border-[#ffb8d4] shadow-inner flex items-center justify-center mb-3">
+        <div id="vinyl-disc" class="w-42 h-42 rounded-full bg-gradient-to-tr from-[#e85d92] via-[#ff9ec4] to-[#ffd6e7] p-2 shadow-lg flex items-center justify-center relative">
+          <div class="w-36 h-36 rounded-full border-2 border-white/60 flex items-center justify-center">
+            <div class="w-28 h-28 rounded-full border border-white/60 flex items-center justify-center">
+              <div class="w-20 h-20 rounded-full border-4 border-white bg-[#fffdf9] flex flex-col items-center justify-center shadow">
+                <span class="text-lg">🎀</span>
+                <span class="font-kawaii text-[10px] font-bold text-[#e85d92]">01.01.27</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cute Heart Tonearm -->
+        <div id="vinyl-arm" class="absolute top-2.5 right-3 origin-top-right transition-transform duration-500 rotate-0 pointer-events-none">
+          <div class="w-5 h-5 rounded-full bg-[#e85d92] border-2 border-white shadow flex items-center justify-center text-[9px] text-white">♥</div>
+          <div class="w-1.5 h-22 bg-white border border-[#ffb8d4] mx-auto rounded-full"></div>
+        </div>
+      </div>
+
+      <!-- Sound-Wave Visualizer Bars -->
+      <div id="sound-wave-box" class="flex items-end justify-center gap-1.5 h-6 mb-2">
+        <span class="eq-bar w-1.5 h-2 bg-[#e85d92] rounded-full" style="animation-delay: 0.0s"></span>
+        <span class="eq-bar w-1.5 h-3 bg-[#ff9ec4] rounded-full" style="animation-delay: 0.15s"></span>
+        <span class="eq-bar w-1.5 h-4 bg-[#e85d92] rounded-full" style="animation-delay: 0.3s"></span>
+        <span class="eq-bar w-1.5 h-2 bg-[#ff9ec4] rounded-full" style="animation-delay: 0.1s"></span>
+        <span class="eq-bar w-1.5 h-4 bg-[#e85d92] rounded-full" style="animation-delay: 0.25s"></span>
+        <span class="eq-bar w-1.5 h-3 bg-[#ff9ec4] rounded-full" style="animation-delay: 0.4s"></span>
+        <span class="eq-bar w-1.5 h-2 bg-[#e85d92] rounded-full" style="animation-delay: 0.2s"></span>
+      </div>
+
+      <p id="radio-song-title" class="text-xs font-bold text-[#5e2740]">
+        Music Box: Happy Birthday Ariyan 🎂
+      </p>
+      <p id="radio-lyric-line" class="font-bangla text-xs font-semibold text-[#e85d92] h-5 mt-0.5 mb-3">
+        Press Play to spin the record ♪
+      </p>
+
+      <div class="flex items-center justify-center gap-2.5 mb-3">
+        <button type="button" onclick="toggleRadio()"
+          class="bg-[#e85d92] hover:bg-pink-600 text-white font-kawaii font-bold text-sm px-6 py-2.5 rounded-full shadow-[0_4px_0_#be3b6e] active:translate-y-1 transition flex items-center gap-2 cursor-pointer">
+          <span id="radio-btn-icon">▶</span>
+          <span id="radio-btn-text">Play Music</span>
+        </button>
+      </div>
+
+      <button type="button" onclick="document.getElementById('input-mp3').click()"
+        class="text-xs font-bold text-[#5e2740] hover:text-[#e85d92] underline decoration-dotted cursor-pointer">
+        🎧 Upload Custom MP3 Song
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GIFT 3 MODAL: WAX-SEALED KAWAII LETTER (NO PHOTO)
+       ========================================================= -->
+  <div id="modal-letter" onclick="closeModal('modal-letter')" class="fixed inset-0 bg-[#5e2740]/45 z-50 hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="kawaii-card rounded-[2.2rem] max-w-md w-full p-5 sm:p-6 text-center relative max-h-[92vh] overflow-y-auto">
+      <button type="button" onclick="closeModal('modal-letter')" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-pink-100 text-[#e85d92] font-bold text-sm hover:bg-pink-200 z-20 cursor-pointer">✕</button>
+
+      <!-- Closed Wax-Sealed Envelope -->
+      <div id="envelope-closed-state" class="py-3">
+        <p class="text-xs font-kawaii font-bold text-[#e85d92] mb-3">
+          Tap the heart wax seal to open your letter 💌
+        </p>
+
+        <!-- Peeking Cute Teddy Bear SVG -->
+        <svg viewBox="0 0 140 72" class="w-26 h-14 mx-auto -mb-2 relative z-10 animate-mascot">
+          <circle cx="42" cy="24" r="13" fill="#d7ccc8" stroke="#8d6e63" stroke-width="2.5"/>
+          <circle cx="42" cy="24" r="6.5" fill="#ffb8d4"/>
+          <circle cx="98" cy="24" r="13" fill="#d7ccc8" stroke="#8d6e63" stroke-width="2.5"/>
+          <circle cx="98" cy="24" r="6.5" fill="#ffb8d4"/>
+          <ellipse cx="70" cy="44" rx="34" ry="24" fill="#efebe9" stroke="#8d6e63" stroke-width="2.5"/>
+          <circle cx="57" cy="40" r="2.8" fill="#4e342e"/>
+          <circle cx="83" cy="40" r="2.8" fill="#4e342e"/>
+          <ellipse cx="70" cy="49" rx="8.5" ry="5.5" fill="#fff"/>
+          <circle cx="70" cy="47" r="2.8" fill="#5d4037"/>
+          <circle cx="48" cy="48" r="4" fill="#ff9ec4" opacity="0.8"/>
+          <circle cx="92" cy="48" r="4" fill="#ff9ec4" opacity="0.8"/>
+        </svg>
+
+        <!-- Gingham & Pink Envelope -->
+        <div onclick="openWaxLetter()" class="cursor-pointer group relative max-w-[290px] mx-auto gingham-ribbon bg-[#ffd6e7] border-4 border-[#ffb8d4] rounded-3xl h-44 flex items-center justify-center shadow-lg overflow-hidden transition-transform hover:scale-105">
+          <div class="absolute top-0 inset-x-0 h-24 bg-[#ffb8d4]/90" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+          <div class="relative z-10 flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full bg-[#e85d92] border-4 border-pink-200 shadow-md flex items-center justify-center text-white text-xl mb-2 group-hover:scale-110 transition">
+              💖
+            </div>
+            <span class="bg-white/95 px-3.5 py-1 rounded-full border border-[#ffb8d4] font-bangla text-xs font-bold text-[#5e2740]">
+              প্রিয় <span class="recipient-name">Ariyan</span>-এর জন্য
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opened Letter Paper -->
+      <div id="envelope-opened-state" class="hidden text-left pt-1 capsule-reveal">
+        <div class="flex items-center justify-center gap-3 mb-3 text-3xl">
+          <span>🐰</span><span>🎀</span><span>🧸</span>
+        </div>
+
+        <h3 id="letter-heading" class="font-bangla text-lg font-bold text-[#e85d92] text-center mb-2">
+          প্রিয় আরিয়ান (Dearest Ariyan),
+        </h3>
+
+        <div id="letter-body-text" class="kawaii-lined font-bangla text-sm text-[#5e2740] whitespace-pre-line px-3 py-1 bg-[#fff2f7]/60 rounded-2xl border-2 border-[#ffb8d4]"></div>
+
+        <div class="mt-4 flex items-center justify-between">
+          <button type="button" onclick="closeWaxLetter()" class="text-xs font-bold text-[#e85d92] bg-pink-100 px-3 py-1.5 rounded-full cursor-pointer">
+            ✉️ Seal Back
+          </button>
+          <p id="letter-signoff-text" class="font-script text-xl text-[#e85d92] font-bold">
+            Warmest Wishes 💖
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GIFT 4 MODAL: LUCKY BIRTHDAY WISH JAR / GACHAPON
+       ========================================================= -->
+  <div id="modal-gachapon" onclick="closeModal('modal-gachapon')" class="fixed inset-0 bg-[#5e2740]/45 z-50 hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="kawaii-card rounded-[2.2rem] max-w-sm w-full p-5 sm:p-6 text-center relative">
+      <button type="button" onclick="closeModal('modal-gachapon')" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-pink-100 text-[#e85d92] font-bold text-sm hover:bg-pink-200 cursor-pointer">✕</button>
+
+      <span class="inline-block bg-pink-100 text-[#e85d92] text-[11px] font-kawaii font-bold px-3 py-0.5 rounded-full mb-2">
+        🧸 Kawaii Birthday Gachapon
+      </span>
+      <h3 class="font-kawaii text-xl font-bold text-[#5e2740] mb-3">
+        <span class="recipient-name text-[#e85d92]">Ariyan</span>'s Lucky Wish Jar ✨
+      </h3>
+
+      <div class="bg-[#fff2f7] rounded-3xl border-2 border-[#ffb8d4] p-4 mb-4">
+        <svg viewBox="0 0 180 135" class="w-40 h-30 mx-auto">
+          <rect x="52" y="12" width="76" height="16" rx="8" fill="#e85d92"/>
+          <circle cx="90" cy="10" r="6" fill="#ff9ec4"/>
+          <rect x="34" y="28" width="112" height="96" rx="34" fill="#ffffff" stroke="#ffb8d4" stroke-width="4"/>
+          <circle cx="64" cy="96" r="15" fill="#ff9ec4" stroke="#e85d92" stroke-width="2"/>
+          <path d="M49 96 L79 96" stroke="#fff" stroke-width="2"/>
+          <circle cx="94" cy="98" r="15" fill="#fde047" stroke="#eab308" stroke-width="2"/>
+          <path d="M79 98 L109 98" stroke="#fff" stroke-width="2"/>
+          <circle cx="120" cy="92" r="15" fill="#c4b5fd" stroke="#8b5cf6" stroke-width="2"/>
+          <path d="M105 92 L135 92" stroke="#fff" stroke-width="2"/>
+          <circle cx="78" cy="70" r="14" fill="#7dd3fc" stroke="#0284c7" stroke-width="2"/>
+          <circle cx="108" cy="68" r="14" fill="#fda4af" stroke="#e11d48" stroke-width="2"/>
+          <text x="52" y="52" font-size="14">✨</text>
+          <text x="116" y="50" font-size="14">💖</text>
+        </svg>
+
+        <div id="gachapon-prize-card" class="mt-2 bg-white rounded-2xl border-2 border-dashed border-[#e85d92] p-3.5 min-h-[82px] flex flex-col justify-center">
+          <span id="gachapon-badge" class="text-[10px] font-bold uppercase tracking-wider text-[#e85d92]">
+            🎁 Ready to Spin
+          </span>
+          <p id="gachapon-title" class="font-bangla text-sm font-bold text-[#5e2740] mt-0.5">
+            নিচের বাটনে চাপ দিয়ে সারপ্রাইজ কুপন তুলে নাও! 🎀
+          </p>
+          <p id="gachapon-sub" class="text-[11px] font-semibold text-[#e85d92]">
+            Tap "Pull a Wish ✨" below!
+          </p>
+        </div>
+      </div>
+
+      <button type="button" onclick="pullGachaponWish()"
+        class="w-full bg-gradient-to-r from-[#e85d92] to-[#ff85b3] text-white font-kawaii font-bold text-base py-3 px-6 rounded-full shadow-[0_4px_0_#be3b6e] active:translate-y-1 transition cursor-pointer">
+        Pull a Wish ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CREATOR CUSTOMIZATION & STANDALONE HTML EXPORT MODAL
+       ========================================================= -->
+  <div id="modal-customize" onclick="closeModal('modal-customize')" class="fixed inset-0 bg-[#5e2740]/50 z-50 hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="kawaii-card rounded-[2.2rem] max-w-md w-full p-5 sm:p-6 text-left max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b-2 border-dashed border-[#ffb8d4] pb-3 mb-4">
+        <h3 class="font-kawaii font-bold text-lg text-[#5e2740]">⚙️ Customize Scrapbook</h3>
+        <button type="button" onclick="closeModal('modal-customize')" class="text-[#e85d92] font-bold text-lg cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold text-[#5e2740] mb-1">Name</label>
+            <input id="input-name" type="text" value="Ariyan"
+              class="w-full px-3 py-2 rounded-xl border-2 border-[#ffb8d4] focus:border-[#e85d92] outline-none bg-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-[#5e2740] mb-1">4-Digit PIN</label>
+            <input id="input-pin" type="text" maxlength="4" value="0101"
+              class="w-full px-3 py-2 rounded-xl border-2 border-[#ffb8d4] focus:border-[#e85d92] outline-none bg-white tracking-widest" />
+          </div>
+        </div>
+
+        <button type="button" onclick="document.getElementById('input-mp3').click()"
+          class="w-full kawaii-key py-2 px-3 rounded-xl text-xs font-bold text-[#e85d92] cursor-pointer">
+          🎵 Upload Custom MP3 Song
+        </button>
+
+        <div>
+          <label class="block font-bold text-[#5e2740] mb-1">Birthday Letter</label>
+          <textarea id="input-letter" rows="4"
+            class="w-full px-3 py-2 rounded-xl border-2 border-[#ffb8d4] focus:border-[#e85d92] outline-none bg-white font-bangla text-xs leading-relaxed"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-bold text-[#5e2740] mb-1">Sign-off</label>
+          <input id="input-signoff" type="text" value="Warmest Wishes 💖"
+            class="w-full px-3 py-2 rounded-xl border-2 border-[#ffb8d4] focus:border-[#e85d92] outline-none bg-white" />
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t-2 border-dashed border-[#ffb8d4]">
+        <button type="button" onclick="downloadStandaloneHtml()"
+          class="w-full bg-gradient-to-r from-[#e85d92] to-pink-500 text-white font-kawaii font-bold text-xs sm:text-sm py-3 px-4 rounded-2xl shadow-[0_4px_0_#be3b6e] active:translate-y-1 transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>📥</span>
+          <span>Download Standalone HTML File</span>
+        </button>
+        <p class="text-[11px] text-[#5e2740]/75 text-center mt-1.5 font-bangla">
+          সেটিংসসহ একক HTML ফাইল ডাউনলোড হবে—যা সরাসরি GitHub Pages বা Netlify Drop-এ আপলোড করতে পারবেন।
+        </p>
+      </div>
+
+      <div class="mt-4 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeModal('modal-customize')" class="px-4 py-2 rounded-full text-xs font-bold text-[#5e2740] cursor-pointer">Close</button>
+        <button type="button" onclick="saveCustomSettings()" class="bg-[#5e2740] text-white font-bold text-xs px-5 py-2 rounded-full shadow cursor-pointer">
+          Save Changes ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SHARE & QR GUIDE MODAL
+       ========================================================= -->
+  <div id="modal-share" onclick="closeModal('modal-share')" class="fixed inset-0 bg-[#5e2740]/50 z-50 hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="kawaii-card rounded-[2.2rem] max-w-md w-full p-5 sm:p-6 text-left">
+      <div class="flex items-center justify-between border-b-2 border-dashed border-[#ffb8d4] pb-3 mb-3">
+        <h3 class="font-kawaii font-bold text-lg text-[#5e2740]">📲 Share &amp; Heart QR Guide</h3>
+        <button type="button" onclick="closeModal('modal-share')" class="text-[#e85d92] font-bold text-lg cursor-pointer">✕</button>
+      </div>
+      <ol class="space-y-2 text-xs sm:text-sm font-bangla text-[#5e2740] list-decimal list-inside">
+        <li><strong>⚙️ Customize</strong> থেকে <strong>"Download Standalone HTML File"</strong> বাটনে ক্লিক করে <code class="bg-pink-100 px-1 rounded">index.html</code> ডাউনলোড করুন।</li>
+        <li><strong>GitHub Pages</strong> অথবা <strong>Netlify Drop</strong>-এ ফাইলটি আপলোড করলেই লাইভ লিংক তৈরি হবে।</li>
+        <li>যেকোনো ফ্রি <strong>QR Code Generator</strong>-এ লিংক বসিয়ে আরিয়ানকে পাঠিয়ে দিন! 🎀</li>
+      </ol>
+      <div class="mt-4 text-center">
+        <button type="button" onclick="closeModal('modal-share')" class="bg-[#e85d92] text-white font-kawaii font-bold text-xs px-6 py-2 rounded-full cursor-pointer">
+          Okay, Got It! 💖
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden MP3 File Input & Audio Player -->
+  <input type="file" id="input-mp3" accept="audio/*" class="hidden" onchange="handleMp3Upload(event)" />
+  <audio id="custom-audio-el" class="hidden"></audio>
+
+  <script>
+    const DEFAULT_CONFIG = {
+      name: 'Ariyan',
+      pin: '0101',
+      letter: `শুভ জন্মদিন আরিয়ান! 🎂🎀\nনতুন বছর ২০২৭ আর তোমার জন্মদিন—দুটোই একসাথে শুরু হচ্ছে। তোমার জীবনের প্রতিটি দিন হোক আজকের মতোই সুন্দর, ইতিবাচক আর আনন্দে ভরা।\n\nHappy Birthday, Ariyan! May your year shine bright with great opportunities, good health, and endless happiness.\n\nসবসময় সুস্থ ও হাসিখুশি থেকো—তোমার সব স্বপ্ন পূরণ হোক! 🌸💖`,
+      signoff: 'Warmest Wishes 💖'
+    };
+
+    let state = { ...DEFAULT_CONFIG };
+    let enteredPin = '';
+    let candlesLit = true;
+
+    const TULIP_COMPLIMENTS = [
+      {
+        bn: '🌷 "নতুন বছর ২০২৭ আরিয়ানকে দিক অসীম সাফল্য ও আনন্দ! 💖"',
+        en: 'May 2027 bring bright milestones and joyful days ✨'
+      },
+      {
+        bn: '🌸 "তোমার ইতিবাচকতা ও হাসিখুশি স্বভাব সবসময় অটুট থাকুক! 🎀"',
+        en: 'Keep spreading good energy and confidence everywhere 🌷'
+      },
+      {
+        bn: '✨ "তোমার সব সুন্দর স্বপ্ন ও লক্ষ্যগুলো যেন একে একে পূর্ণ হয়! 🎂"',
+        en: 'Every goal you set is within reach this year 💫'
+      },
+      {
+        bn: '🍓 "শুভ জন্মদিন ও শুভ নববর্ষ ২০২৭, আরিয়ান! 🥰"',
+        en: 'Celebrating you on the very first day of the year 🎉'
+      }
+    ];
+
+    const GACHAPON_CAPSULES = [
+      {
+        badge: '🍦 SWEET TREAT COUPON',
+        bn: 'জন্মদিনের বিশেষ আইসক্রিম ও কফি ট্রিট! ☕🍦',
+        en: 'Redeemable anytime for a celebratory treat!'
+      },
+      {
+        badge: '🚀 2027 BOOST PASS',
+        bn: 'নতুন বছরে দারুণ সব সুযোগ ও সাফল্যের পাস! 🌟',
+        en: 'Wishing you momentum, focus, and big wins in 2027!'
+      },
+      {
+        badge: '👑 JANUARY 1st STAR',
+        bn: 'বছরের প্রথম দিনের অফিশিয়াল বার্থডে স্টার আরিয়ান! 🎀',
+        en: 'Starting the calendar with a birthday celebration!'
+      },
+      {
+        badge: '📚 GOOD VIBES VOUCHER',
+        bn: 'শান্ত মন, সুস্থ শরীর আর অসংখ্য সুন্দর মুহূর্ত ✨',
+        en: 'Peace of mind and great memories all year long!'
+      }
+    ];
+
+    function initScrapbook() {
+      try {
+        const stored = localStorage.getItem('ariyan_kawaii_scrapbook_v1');
+        if (stored) {
+          state = { ...DEFAULT_CONFIG, ...JSON.parse(stored) };
+        }
+      } catch (e) {}
+
+      syncScrapbookUI();
+      spawnAmbientPetals();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    }
+
+    function syncScrapbookUI() {
+      document.querySelectorAll('.recipient-name').forEach(el => {
+        el.textContent = state.name || 'Ariyan';
+      });
+      document.getElementById('lock-hint-code').textContent = state.pin;
+      document.getElementById('letter-heading').textContent = `প্রিয় আরিয়ান (Dearest ${state.name}),`;
+      document.getElementById('letter-body-text').textContent = state.letter;
+      document.getElementById('letter-signoff-text').textContent = state.signoff;
+    }
+
+    function updateCountdown() {
+      const target = new Date('2027-01-01T00:00:00').getTime();
+      const diff = target - Date.now();
+      const banner = document.getElementById('countdown-banner');
+      if (!banner) return;
+
+      if (diff <= 0) {
+        banner.className = 'mb-4 bg-white border-2 border-[#ffb8d4] rounded-2xl p-2.5 text-center';
+        banner.innerHTML = `<p class="font-bangla text-sm font-bold text-[#e85d92]">🎉 আজ ${state.name}-এর জন্মদিন ও শুভ নববর্ষ ২০২৭! 🎉</p>`;
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      const dEl = document.getElementById('cd-days');
+      if (dEl) {
+        dEl.textContent = String(d).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+      }
+    }
+
+    function spawnAmbientPetals() {
+      const container = document.getElementById('ambient-petals');
+      const icons = ['🌸', '💖', '✨', '🎀', '🌷'];
+      for (let i = 0; i < 14; i++) {
+        const span = document.createElement('span');
+        span.className = 'floating-petal';
+        span.textContent = icons[i % icons.length];
+        span.style.left = `${(i * 7.2) % 98}vw`;
+        span.style.fontSize = `${14 + (i % 3) * 5}px`;
+        span.style.animationDuration = `${9 + (i % 6) * 2.2}s`;
+        span.style.animationDelay = `${(i * 0.9) % 8}s`;
+        container.appendChild(span);
+      }
+    }
+
+    let audioCtx = null;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playKawaiiPop(freq = 640) {
+      try {
+        ensureAudioContext();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.28, audioCtx.currentTime + 0.09);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.13);
+      } catch (e) {}
+    }
+
+    function playSparkleChime() {
+      [587.33, 739.99, 880.00, 1174.66].forEach((note, idx) => {
+        setTimeout(() => playKawaiiPop(note), idx * 80);
+      });
+    }
+
+    function updatePinHearts() {
+      for (let i = 0; i < 4; i++) {
+        const heart = document.getElementById(`pin-heart-${i}`);
+        if (i < enteredPin.length) {
+          heart.textContent = '💖';
+          heart.classList.add('scale-125');
+        } else {
+          heart.textContent = '♡';
+          heart.classList.remove('scale-125');
+        }
+      }
+    }
+
+    function enterDigit(digit) {
+      playKawaiiPop(600 + enteredPin.length * 60);
+      document.getElementById('lock-error-msg').textContent = '';
+      if (enteredPin.length < 4) {
+        enteredPin += digit;
+        updatePinHearts();
+        if (enteredPin.length === 4) {
+          setTimeout(checkPasscode, 220);
+        }
+      }
+    }
+
+    function deleteDigit() {
+      playKawaiiPop(420);
+      enteredPin = enteredPin.slice(0, -1);
+      updatePinHearts();
+    }
+
+    function checkPasscode() {
+      if (enteredPin === state.pin) {
+        playSparkleChime();
+        burstConfetti(42);
+        switchScreen('screen-hub');
+        const bar = document.getElementById('top-floating-bar');
+        bar.classList.remove('hidden');
+        bar.classList.add('flex');
+        setTimeout(() => {
+          enteredPin = '';
+          updatePinHearts();
+        }, 400);
+      } else {
+        playKawaiiPop(220);
+        const grid = document.getElementById('keypad-grid');
+        grid.classList.remove('animate-shake');
+        void grid.offsetWidth;
+        grid.classList.add('animate-shake');
+        document.getElementById('lock-error-msg').textContent = `Oops! Try hint: ${state.pin} 💌`;
+        enteredPin = '';
+        updatePinHearts();
+      }
+    }
+
+    function lockApp() {
+      stopRadio();
+      enteredPin = '';
+      updatePinHearts();
+      const bar = document.getElementById('top-floating-bar');
+      bar.classList.add('hidden');
+      bar.classList.remove('flex');
+      switchScreen('screen-lock');
+    }
+
+    function switchScreen(id) {
+      document.querySelectorAll('.screen-panel').forEach(sec => {
+        if (sec.id === id) {
+          sec.classList.remove('screen-hidden');
+          sec.classList.add('screen-active');
+        } else {
+          sec.classList.remove('screen-active');
+          sec.classList.add('screen-hidden');
+        }
+      });
+    }
+
+    function blowCandles() {
+      const flames = document.getElementById('cake-flames');
+      const prompt = document.getElementById('cake-prompt');
+      const box = document.getElementById('cake-celebration-box');
+
+      if (candlesLit) {
+        candlesLit = false;
+        flames.classList.add('hidden');
+        prompt.textContent = '✨ Wish made! Tap again to relight candles';
+        box.classList.remove('hidden');
+        playSparkleChime();
+        burstConfetti(36);
+      } else {
+        candlesLit = true;
+        flames.classList.remove('hidden');
+        prompt.textContent = 'Tap the candles to make a wish & blow! 🕯️✨';
+        playKawaiiPop(660);
+      }
+    }
+
+    function bloomTulip(idx) {
+      playKawaiiPop(680 + idx * 55);
+      const icon = document.getElementById(`tulip-icon-${idx}`);
+      icon.textContent = '🌺';
+      icon.classList.add('scale-125');
+      setTimeout(() => icon.classList.remove('scale-125'), 300);
+
+      const item = TULIP_COMPLIMENTS[idx];
+      const card = document.getElementById('tulip-note-card');
+      card.innerHTML = `
+        <p class="font-bangla text-xs sm:text-sm font-bold text-[#5e2740]">${item.bn}</p>
+        <p class="text-[11px] font-semibold text-[#e85d92] mt-0.5">${item.en}</p>
+      `;
+      burstConfetti(12);
+    }
+
+    function openWaxLetter() {
+      playSparkleChime();
+      burstConfetti(28);
+      document.getElementById('envelope-closed-state').classList.add('hidden');
+      document.getElementById('envelope-opened-state').classList.remove('hidden');
+    }
+
+    function closeWaxLetter() {
+      playKawaiiPop(460);
+      document.getElementById('envelope-opened-state').classList.add('hidden');
+      document.getElementById('envelope-closed-state').classList.remove('hidden');
+    }
+
+    let gachaponIndex = 0;
+    function pullGachaponWish() {
+      playSparkleChime();
+      burstConfetti(24);
+      const prize = GACHAPON_CAPSULES[gachaponIndex % GACHAPON_CAPSULES.length];
+      gachaponIndex++;
+
+      const card = document.getElementById('gachapon-prize-card');
+      card.classList.remove('capsule-reveal');
+      void card.offsetWidth;
+      card.classList.add('capsule-reveal');
+
+      document.getElementById('gachapon-badge').textContent = prize.badge;
+      document.getElementById('gachapon-title').textContent = prize.bn;
+      document.getElementById('gachapon-sub').textContent = prize.en;
+    }
+
+    const BDAY_MELODY = [
+      261.63, 261.63, 293.66, 261.63, 349.23, 329.63,
+      261.63, 261.63, 293.66, 261.63, 392.00, 349.23,
+      261.63, 261.63, 523.25, 440.00, 349.23, 329.63, 293.66,
+      466.16, 466.16, 440.00, 349.23, 392.00, 349.23
+    ];
+    const SCROLL_LYRICS = [
+      'Happy Birthday to you, Ariyan... 🎂',
+      'শুভ জন্মদিন আরিয়ান • ০১/০১/২০২৭ 💖',
+      'May 2027 shine bright for you ✨',
+      'Happy Birthday, Ariyan! 🎀'
+    ];
+
+    let radioPlaying = false;
+    let customMp3Loaded = false;
+    let melodyTimer = null;
+    let melodyStep = 0;
+
+    function toggleRadio() {
+      if (radioPlaying) stopRadio();
+      else startRadio();
+    }
+
+    function startRadio() {
+      radioPlaying = true;
+      document.getElementById('vinyl-disc').classList.add('vinyl-spin');
+      document.getElementById('vinyl-arm').style.transform = 'rotate(24deg)';
+      document.getElementById('sound-wave-box').classList.add('eq-active');
+      document.getElementById('radio-btn-icon').textContent = '⏸';
+      document.getElementById('radio-btn-text').textContent = 'Pause';
+
+      const audioEl = document.getElementById('custom-audio-el');
+      if (customMp3Loaded && audioEl.src) {
+        audioEl.play().catch(() => {});
+        return;
+      }
+
+      ensureAudioContext();
+      playMelodyNote();
+      melodyTimer = setInterval(playMelodyNote, 470);
+    }
+
+    function stopRadio() {
+      radioPlaying = false;
+      document.getElementById('vinyl-disc').classList.remove('vinyl-spin');
+      document.getElementById('vinyl-arm').style.transform = 'rotate(0deg)';
+      document.getElementById('sound-wave-box').classList.remove('eq-active');
+      document.getElementById('radio-btn-icon').textContent = '▶';
+      document.getElementById('radio-btn-text').textContent = 'Play Music';
+
+      document.getElementById('custom-audio-el').pause();
+      if (melodyTimer) {
+        clearInterval(melodyTimer);
+        melodyTimer = null;
+      }
+    }
+
+    function playMelodyNote() {
+      const freq = BDAY_MELODY[melodyStep % BDAY_MELODY.length];
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.43);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.44);
+      } catch (e) {}
+
+      const line = SCROLL_LYRICS[Math.floor(melodyStep / 6) % SCROLL_LYRICS.length].replace('Ariyan', state.name || 'Ariyan');
+      document.getElementById('radio-lyric-line').textContent = line;
+      melodyStep++;
+    }
+
+    function handleMp3Upload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      stopRadio();
+      customMp3Loaded = true;
+      const audioEl = document.getElementById('custom-audio-el');
+      audioEl.src = URL.createObjectURL(file);
+      audioEl.loop = true;
+      document.getElementById('radio-song-title').textContent = file.name.replace(/\.[^/.]+$/, '');
+      document.getElementById('radio-lyric-line').textContent = `Now playing for ${state.name} 🎶`;
+      startRadio();
+    }
+
+    function openModal(id) {
+      playKawaiiPop(640);
+      const modal = document.getElementById(id);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      if (id === 'modal-vinyl') stopRadio();
+      const modal = document.getElementById(id);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openCustomizeModal() {
+      document.getElementById('input-name').value = state.name;
+      document.getElementById('input-pin').value = state.pin;
+      document.getElementById('input-letter').value = state.letter;
+      document.getElementById('input-signoff').value = state.signoff;
+      openModal('modal-customize');
+    }
+
+    function saveCustomSettings() {
+      state.name = document.getElementById('input-name').value.trim() || 'Ariyan';
+      const newPin = document.getElementById('input-pin').value.trim();
+      if (/^\d{4}$/.test(newPin)) {
+        state.pin = newPin;
+      }
+      state.letter = document.getElementById('input-letter').value.trim() || DEFAULT_CONFIG.letter;
+      state.signoff = document.getElementById('input-signoff').value.trim() || 'Warmest Wishes 💖';
+
+      try {
+        localStorage.setItem('ariyan_kawaii_scrapbook_v1', JSON.stringify(state));
+      } catch (e) {}
+
+      syncScrapbookUI();
+      closeModal('modal-customize');
+      burstConfetti(24);
+    }
+
+    function downloadStandaloneHtml() {
+      saveCustomSettings();
+      const clonedDoc = document.documentElement.cloneNode(true);
+      const scriptTag = clonedDoc.querySelector('script');
+      if (scriptTag) {
+        scriptTag.textContent = scriptTag.textContent.replace(
+          /const DEFAULT_CONFIG = \{[\s\S]*?\};/,
+          `const DEFAULT_CONFIG = ${JSON.stringify(state)};`
+        );
+      }
+
+      const htmlString = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+      const blob = new Blob([htmlString], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `For_${(state.name || 'Ariyan').replace(/\s+/g, '_')}_Birthday.html`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }
+
+    function burstConfetti(count = 30) {
+      const layer = document.getElementById('confetti-layer');
+      const stickers = ['🎀', '💖', '🌸', '✨', '🍓', '🧸', '🌷'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.textContent = stickers[i % stickers.length];
+        el.style.position = 'absolute';
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.top = '-24px';
+        el.style.fontSize = `${16 + Math.random() * 12}px`;
+        el.style.transition = `transform ${1.6 + Math.random() * 1.1}s ease-out, opacity 2.3s ease`;
+        layer.appendChild(el);
+
+        requestAnimationFrame(() => {
+          el.style.transform = `translateY(${96 + Math.random() * 14}vh) rotate(${Math.random() * 360}deg)`;
+          el.style.opacity = '0';
+        });
+        setTimeout(() => el.remove(), 2900);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initScrapbook);
+  </script>
+</body>
+</html>
